@@ -7,4 +7,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v5
+        with:
+          version: 9.15.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build docs
+        run: pnpm docs:build
+
+      - name: Verify built site
+        run: pnpm verify:site
+
+      - name: Generate and test legacy redirects
+        run: |
+          pnpm docs:redirect
+          pnpm test
+
       - run: python .github/scripts/notify.py --selftest
