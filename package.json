@@ -6,7 +6,10 @@
   "scripts": {
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build && node scripts/gen-sitemap.mjs",
-    "docs:preview": "vitepress preview"
+    "docs:preview": "vitepress preview",
+    "docs:redirect": "node scripts/gen-legacy-redirect.mjs",
+    "verify:site": "node scripts/verify-site.mjs",
+    "test": "node --test scripts/*.test.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.2.0",

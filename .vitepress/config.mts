@@ -8,8 +8,8 @@ import {
   agentSkillsSidebar,
 } from './sidebars'
 
-const site = 'https://xbsheng.github.io'
-const homeUrl = site + '/atguigu-note/'
+const site = 'https://ai-note.quarkcode.cn'
+const homeUrl = site + '/'
 
 function jsonLd(schema: object): HeadConfig {
   return ['script', { type: 'application/ld+json' }, JSON.stringify(schema)]
@@ -35,7 +35,7 @@ export default defineConfig({
   lang: 'zh-CN',
 
   head: [
-    ['link', { rel: 'icon', href: '/atguigu-note/favicon.ico' }],
+    ['link', { rel: 'icon', href: '/favicon.ico' }],
     jsonLd({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
@@ -56,15 +56,29 @@ export default defineConfig({
   s.parentNode.insertBefore(hm, s);
 })();`,
     ],
+    // Vercel Web Analytics（由 Vercel 注入 /_vercel/insights/script.js）
+    [
+      'script',
+      {},
+      `window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`,
+    ],
+    ['script', { defer: true, src: '/_vercel/insights/script.js' }],
+    // Vercel Speed Insights（由 Vercel 注入 /_vercel/speed-insights/script.js）
+    [
+      'script',
+      {},
+      `window.si = window.si || function () { (window.si = window.si || []).push(arguments); };`,
+    ],
+    ['script', { defer: true, src: '/_vercel/speed-insights/script.js' }],
   ],
 
-  // GitHub Pages 项目站：https://xbsheng.github.io/atguigu-note/
-  base: '/atguigu-note/',
+  // Vercel 自定义域名，站点部署在根路径
+  base: '/',
 
   transformHead(ctx) {
     const isHome = ctx.pageData.relativePath === 'index.md'
     const rel = ctx.pageData.relativePath.replace(/\.md$/, '')
-    const pageUrl = isHome ? homeUrl : site + '/atguigu-note/' + rel
+    const pageUrl = isHome ? homeUrl : site + '/' + rel
     const head: HeadConfig[] = [['link', { rel: 'canonical', href: pageUrl }]]
 
     const course = rel.split('/')[0]

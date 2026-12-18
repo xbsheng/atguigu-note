@@ -1,7 +1,7 @@
 # AI 课程笔记
 
 [![Deploy](https://github.com/xbsheng/atguigu-note/actions/workflows/deploy.yml/badge.svg)](https://github.com/xbsheng/atguigu-note/actions/workflows/deploy.yml)
-[![GitHub Pages](https://img.shields.io/website?label=website&url=https%3A%2F%2Fxbsheng.github.io%2Fatguigu-note%2F)](https://xbsheng.github.io/atguigu-note/)
+[![Website](https://img.shields.io/website?label=website&url=https%3A%2F%2Fai-note.quarkcode.cn%2F)](https://ai-note.quarkcode.cn/)
 [![Stars](https://img.shields.io/github/stars/xbsheng/atguigu-note)](https://github.com/xbsheng/atguigu-note)
 [![作者关注](https://img.shields.io/github/followers/xbsheng?label=follow)](https://github.com/xbsheng)
 
@@ -9,7 +9,7 @@ Python / LangChain / LangGraph / AI Coding / Agent Skills 课程配套课件与�
 
 ## 在线站点
 
-https://xbsheng.github.io/atguigu-note/
+https://ai-note.quarkcode.cn/
 
 本地预览：
 
@@ -38,7 +38,7 @@ pnpm docs:dev
 atguigu-note/
 ├── index.md              # 站点首页
 ├── .vitepress/           # VitePress 配置
-├── .github/workflows/    # GitHub Pages 自动部署
+├── .github/workflows/    # GitHub Pages 旧链接跳转 / 通知等自动化
 ├── python/               # Python 课件（按章节拆分）+ 代码 + 分 P 目录
 ├── langchain/            # LangChain 课件 + 代码 + 分 P 目录
 ├── langgraph/            # LangGraph 课件 + 代码 + 分 P 目录

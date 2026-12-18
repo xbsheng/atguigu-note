@@ -16,3 +16,4 @@ node_modules
 .vitepress/dist
 dist
 *.local
+.vitepress/legacy-dist

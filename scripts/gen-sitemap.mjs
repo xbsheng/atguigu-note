@@ -1,11 +1,10 @@
-// 构建后生成 sitemap.xml + robots.txt（GitHub Pages 项目站，base=/atguigu-note/）
+// 构建后生成 sitemap.xml + robots.txt（Vercel 自定义域名，base=/）
 // 用法：pnpm docs:build（自动执行），或单独 node scripts/gen-sitemap.mjs
 import { readdirSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 const DIST = '.vitepress/dist'
-const SITE = 'https://xbsheng.github.io'
-const BASE = '/atguigu-note'
+const SITE = 'https://ai-note.quarkcode.cn'
 
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -19,7 +18,7 @@ const urls = walk(DIST)
   .filter((p) => p.endsWith('.html') && !p.endsWith('404.html'))
   .map((p) => {
     const rel = relative(DIST, p).replace(/\.html$/, '')
-    return `  <url><loc>${SITE}${BASE}${rel === 'index' ? '' : '/' + rel}</loc></url>`
+    return `  <url><loc>${SITE}${rel === 'index' ? '/' : '/' + rel}</loc></url>`
   })
   .sort()
 
@@ -37,7 +36,7 @@ writeFileSync(
   `User-agent: *
 Allow: /
 
-Sitemap: ${SITE}${BASE}/sitemap.xml
+Sitemap: ${SITE}/sitemap.xml
 `,
 )
 

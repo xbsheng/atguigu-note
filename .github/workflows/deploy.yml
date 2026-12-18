@@ -1,4 +1,4 @@
-name: Deploy
+name: Deploy legacy redirects
 
 on:
   push:
@@ -43,10 +43,15 @@ jobs:
       - name: Build with VitePress
         run: pnpm docs:build
 
+      # 旧 GitHub Pages 站点只部署跳转页，不再部署完整文档内容；
+      # 生成的目录本身位于站点根路径，GitHub Pages 会挂在 /atguigu-note/ 下。
+      - name: Generate legacy redirect pages
+        run: pnpm docs:redirect
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: .vitepress/dist
+          path: .vitepress/legacy-dist
 
   deploy:
     needs: build
