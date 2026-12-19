@@ -48,7 +48,9 @@ langchain/
 | 第 08 章 · 中间件               | [课件](./课件/08-中间件.md)                           | [chapter08-Middleware](./代码/langchain1.2_tutorial/chapter08-Middleware/)               | P64 – P85   |
 | 第 09 章 · 上下文与记忆         | [课件](./课件/09-上下文与记忆.md)               | [chapter09-memory](./代码/langchain1.2_tutorial/chapter09-memory/)                       | P86 – P101  |
 | 第 10 章 · RAG                  | [课件](./课件/10-RAG.md)                                 | [chapter10-RAG](./代码/langchain1.2_tutorial/chapter10-RAG/)                             | P102 – P120 |
-| 第 11 章 · MCP 与 Skills（补充） | [课件](./课件/11-MCP与Skills.md)                         | —                                                                                        | —           |
+| 第 11 章 · MCP 与 Skills（补充） | [课件](./课件/11-MCP与Skills.md)                         | —                                                                                        | 文字补充    |
+
+第 11 章为本站补充课件。已核对尚硅谷原视频共 120 P，结尾是第 10 章 RAG 项目。如果希望跟随视频完成 MCP 与 Skills 练习，可从另一门课的 [Agent Skills P13](https://www.bilibili.com/video/BV14rxM6qEnL?p=13) 开始。
 
 ---
 
