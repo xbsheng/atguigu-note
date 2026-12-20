@@ -85,6 +85,9 @@ MCP架构包含三个角色：
 
 ## MCP 通信机制
 
+> 版本说明：本章沿用原示例的 `stdio` 和旧版 HTTP+SSE 配置。MCP 2025-11-25 版规范定义 `stdio` 与 Streamable HTTP。Streamable HTTP 替代了 2024-11-05 版的 HTTP+SSE 传输，本身仍可用 SSE 流式返回消息。选择 Inspector 传输方式时，应以要连接的服务定义为准。[MCP 传输规范](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
+
+
 根据 MCP 的规范，当前支持两种通信机制（传输方式）： 
 
 1. stdio(Standard Input/Output，标准输入/输出）：主要用在本地服务上，操作你本地的软件或者本地的文 件。比如 Blender 这种就只能用 Stdio 因为他没有在线服务。 ==MCP默认通信方式== 
@@ -219,6 +222,16 @@ Skills是将“做事方法”打包为文件夹的工程化方案，核心包�
 ### **从提示词到基础设施的跃迁**
 
 Skills并非简单的提示词集合，而是引入了版本控制、自动触发、脚本验证及分层加载机制。它将原本依赖人工记忆和手动粘贴的提示词，转化为类似Git管理代码般的标准化基础设施，实现“教一次就会”的持久化效果。
+
+## 配套练习
+
+本章为 LangChain 1.2 笔记的文字补充。下表的视频属于尚硅谷另一期 Agent Skills 课程。
+
+| 要验证的问题 | 跟练入口 | 观察事项 |
+| --- | --- | --- |
+| 客户端能否接上工具 | [P13 MCP 服务介绍](https://www.bilibili.com/video/BV14rxM6qEnL?p=13) · [P14 演示](https://www.bilibili.com/video/BV14rxM6qEnL?p=14) | 先用只读样例确认服务能连通、能列出工具和读回结果，然后再让模型调用。 |
+| Agent 能否在合适的任务中读取工作规则 | [P19 从工作经验设计 Skills](https://www.bilibili.com/video/BV14rxM6qEnL?p=19) · [P20 手工制作 Skills](https://www.bilibili.com/video/BV14rxM6qEnL?p=20) | 给同一个 Skill 准备应触发和无需触发的各一个任务。检查 `SKILL.md` 的描述能否区分它们，并核对产物是否符合模板。[Agent Skills 格式规范](https://agentskills.io/specification) |
+| 如何发现规则、工具和执行结果之间的断点 | [P28 接入已有程序](https://www.bilibili.com/video/BV14rxM6qEnL?p=28) · [P30 制作业务 Skills](https://www.bilibili.com/video/BV14rxM6qEnL?p=30) | 用同一份测试输入分别检查 Skill 是否选中、工具是否被调用、结果是否能支持最后的业务判断。 |
 
 ## **MCP与Skills的协同关系**
 
