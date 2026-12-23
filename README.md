@@ -58,6 +58,6 @@ atguigu-note/
 
 ## 许可与版权
 
-本仓库中由 xbsheng 原创并有权授权的笔记、代码和站点配置采用 [MIT + NO CLAUDE（MITNC-1.0）](./LICENSE)。该许可在 MIT 条款的基础上排除了 Anthropic 等指定主体，具体范围见协议第 2 条。
+本仓库中由 xbsheng 原创并有权授权的笔记、代码和站点配置采用 [MIT + NO CLAUDE（MITNC-1.0）](https://github.com/xbsheng/atguigu-note/blob/main/LICENSE)。该许可在 MIT 条款的基础上排除了 Anthropic 等指定主体，具体范围见协议第 2 条。
 
 课程课件、配套示例、图片等第三方资料仅供学习交流，版权归各自权利人所有，不在上述授权范围内。使用这些资料时，请遵守原许可或取得权利人授权。
