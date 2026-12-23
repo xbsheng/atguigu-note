@@ -228,8 +228,8 @@ export default defineConfig({
     darkModeSwitchTitle: '切换到深色模式',
 
     footer: {
-      message: '本站仅供学习交流',
-      copyright: 'Copyright © 笔记整理',
+      message: '原创内容采用 <a href="https://github.com/xbsheng/atguigu-note/blob/main/LICENSE">MITNC-1.0</a> 许可',
+      copyright: '第三方课程资料仅供学习交流，版权归原权利人所有',
     },
   },
 
