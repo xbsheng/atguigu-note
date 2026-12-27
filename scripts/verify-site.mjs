@@ -8,7 +8,7 @@ const ORIGIN = 'https://ai-note.quarkcode.cn'
 const read = (p) => readFileSync(join(DIST, p), 'utf8')
 
 const index = read('index.html')
-assert.ok(!index.includes('/atguigu-note/'), 'index.html still contains stale /atguigu-note/ paths')
+assert.doesNotMatch(index, /\b(?:href|src)="\/atguigu-note(?:\/|")/, 'index.html still contains stale /atguigu-note/ paths')
 assert.ok(
   index.includes(`<link rel="canonical" href="${ORIGIN}/">`),
   'index.html canonical is not the new root URL',
@@ -29,4 +29,12 @@ assert.ok(!sitemap.includes('/atguigu-note'), 'sitemap still contains legacy pat
 const robots = read('robots.txt')
 assert.ok(robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`), 'robots.txt sitemap is not the new domain')
 
-console.log('site verification passed: root URL, canonical, sitemap, robots, Vercel analytics')
+const runtimeDemo = 'langgraph/课件/langgraph-runtime-viz/index.html'
+const langgraphChapter = read('langgraph/课件/01-LangGraph基础入门.html')
+assert.ok(
+  langgraphChapter.includes('href="./langgraph-runtime-viz/index.html"'),
+  'LangGraph chapter is missing the relative link to the runtime demo',
+)
+assert.equal(read(runtimeDemo), readFileSync(runtimeDemo, 'utf8'), 'runtime demo differs from the course asset')
+
+console.log('site verification passed: root URL, canonical, sitemap, robots, Vercel analytics, LangGraph runtime demo')

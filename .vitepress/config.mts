@@ -1,3 +1,5 @@
+import { copyFile, mkdir } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
 import { defineConfig } from 'vitepress'
 import type { HeadConfig } from 'vitepress'
 import {
@@ -10,6 +12,7 @@ import {
 
 const site = 'https://ai-note.quarkcode.cn'
 const homeUrl = site + '/'
+const runtimeDemo = 'langgraph/课件/langgraph-runtime-viz/index.html'
 
 function jsonLd(schema: object): HeadConfig {
   return ['script', { type: 'application/ld+json' }, JSON.stringify(schema)]
@@ -105,15 +108,22 @@ export default defineConfig({
   srcDir: '.',
   srcExclude: ['**/代码/**', '**/code/**', '**/.venv/**', '**/node_modules/**', '**/langgraph-runtime-viz/**'],
 
+  async buildEnd({ srcDir, outDir }) {
+    // 保留课件中的相对路径，让站点和本地课件共用原始演示文件。
+    const destination = join(outDir, runtimeDemo)
+    await mkdir(dirname(destination), { recursive: true })
+    await copyFile(join(srcDir, runtimeDemo), destination)
+  },
+
   // 死链检查保持开启，仅忽略三类“刻意排除”导致的预期失效链接：
   // 1. 指向 代码/ 目录的链接：源码目录在站点构建中被 srcExclude 排除，
   //    这些链接用于 GitHub 仓库内导航（README 分章表格中的代码列）
-  // 2. langgraph-runtime-viz：独立 HTML 应用，未纳入站点构建
+  // 2. LangGraph 独立 HTML 演示由 buildEnd 复制，由 verify:site 校验
   // 3. agent_skills/课件/**/资料/ 与 代码/ 中的链接：指向仓库内的目录、.py/.csv/.json 与 SKILL 文件，
   //    这些文件不参与站点构建（资料来源用，供本地和 GitHub 浏览）
   ignoreDeadLinks: [
     /代码|%E4%BB%A3%E7%A0%81/,
-    /langgraph-runtime-viz/,
+    './langgraph-runtime-viz/index',
     /%E8%B5%84%E6%96%99|资料/,
     /\.py$|\.csv$|\.json$|SKILL$/,
   ],
