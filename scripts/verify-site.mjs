@@ -37,4 +37,10 @@ assert.ok(
 )
 assert.equal(read(runtimeDemo), readFileSync(runtimeDemo, 'utf8'), 'runtime demo differs from the course asset')
 
-console.log('site verification passed: root URL, canonical, sitemap, robots, Vercel analytics, LangGraph runtime demo')
+const pythonReadme = read('python/README.html')
+const pythonCode = 'https://github.com/xbsheng/atguigu-note/tree/main/python/' +
+  [ '代码', '第1章' ].map(encodeURIComponent).join('/')
+assert.ok(pythonReadme.includes(`href="${pythonCode}"`), 'Python code directory must link to GitHub')
+assert.ok(pythonReadme.includes('href="./课件/01-必备基础知识"'), 'Python chapter must remain a site link')
+
+console.log('site verification passed: metadata, redirects base, LangGraph runtime demo, course repository links')

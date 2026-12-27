@@ -2,6 +2,7 @@ import { copyFile, mkdir } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { defineConfig } from 'vitepress'
 import type { HeadConfig } from 'vitepress'
+import { repositoryLinks } from './repository-links.mjs'
 import {
   langchainSidebar,
   langgraphSidebar,
@@ -115,17 +116,11 @@ export default defineConfig({
     await copyFile(join(srcDir, runtimeDemo), destination)
   },
 
-  // 死链检查保持开启，仅忽略三类“刻意排除”导致的预期失效链接：
-  // 1. 指向 代码/ 目录的链接：源码目录在站点构建中被 srcExclude 排除，
-  //    这些链接用于 GitHub 仓库内导航（README 分章表格中的代码列）
-  // 2. LangGraph 独立 HTML 演示由 buildEnd 复制，由 verify:site 校验
-  // 3. agent_skills/课件/**/资料/ 与 代码/ 中的链接：指向仓库内的目录、.py/.csv/.json 与 SKILL 文件，
-  //    这些文件不参与站点构建（资料来源用，供本地和 GitHub 浏览）
+  // LangGraph 演示由 buildEnd 复制。Codex 练习目录暂无可用目标。
   ignoreDeadLinks: [
-    /代码|%E4%BB%A3%E7%A0%81/,
     './langgraph-runtime-viz/index',
-    /%E8%B5%84%E6%96%99|资料/,
-    /\.py$|\.csv$|\.json$|SKILL$/,
+    './代码/AICoding/codex/index',
+    './%E4%BB%A3%E7%A0%81/AICoding/codex/index',
   ],
 
   cleanUrls: true,
@@ -244,6 +239,7 @@ export default defineConfig({
   },
 
   markdown: {
+    config: repositoryLinks,
     // 课件中大量出现 <class '...'>、<YOUR_API_KEY>、<h1> 等文本，
     // 关闭原始 HTML 解析，避免被 Vue 当成未闭合标签导致构建失败
     html: false,
